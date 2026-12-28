@@ -24,4 +24,10 @@ a.internal {
   }
 }
 
+// Aggiunge respiro tra la colonna centrale e il bordo destro dello schermo
+@media all and (min-width: 800px) {
+  .page > #quartz-body {
+    padding-right: 3rem; // Puoi aumentare a 4rem o 5rem se vuoi più spazio
+  }
+}
 
