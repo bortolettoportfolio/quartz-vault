@@ -84,7 +84,7 @@ plugins:
     enabled: true
     order: 30
   - source: "@quartz-community/table-of-contents"
-    enabled: true
+    enabled: false # Disattivato così a destra hai solo Cerca e Grafo (metti true se lo rivuoi)
     order: 50
     layout:
       position: right
@@ -155,31 +155,56 @@ plugins:
     enabled: true
   - source: "@quartz-community/explorer"
     enabled: false
-  - source: "@quartz-community/graph"
+
+  # --- COLONNA SINISTRA (Diventa la barra superiore su Mobile) ---
+  - source: "@quartz-community/page-title"
     enabled: true
     layout:
       position: left
-      priority: 50
+      priority: 10
+  - source: "@quartz-community/spacer"
+    enabled: true
+    options: {}
+    order: 25
+    layout:
+      position: left
+      priority: 20
+      display: mobile-only
   - source: "@quartz-community/search"
     enabled: true
     layout:
       position: left
-      priority: 20
+      priority: 30
       group: toolbar
       groupOptions:
         grow: true
+  - source: "@quartz-community/reader-mode"
+    enabled: true
+    layout:
+      position: left
+      priority: 35
+      group: toolbar
+
+  # --- COLONNA DESTRA (Scivola ordinatamente in fondo su Mobile) ---
+  - source: "@quartz-community/graph"
+    enabled: true
+    layout:
+      position: right
+      priority: 20
+      display: all # Cambia in "desktop-only" se su telefono non vuoi vederlo nemmeno in fondo
+
   - source: "@quartz-community/backlinks"
     enabled: false
     layout:
       position: right
       priority: 50
-      condition: not-index   
+      condition: not-index
   - source: "@quartz-community/article-title"
     enabled: true
     layout:
       position: beforeBody
       priority: 10
-      condition: not-index   # in home il titolo "buffo-francesco" resta solo nella scheda del browser
+      condition: not-index
   - source: "@quartz-community/content-meta"
     enabled: true
     layout:
@@ -190,19 +215,8 @@ plugins:
     layout:
       position: beforeBody
       priority: 30
-  - source: "@quartz-community/page-title"
-    enabled: true
-    layout:
-      position: left
-      priority: 10
   - source: "@quartz-community/darkmode"
     enabled: false
-  - source: "@quartz-community/reader-mode"
-    enabled: true
-    layout:
-      position: left
-      priority: 35
-      group: toolbar
   - source: "@quartz-community/breadcrumbs"
     enabled: true
     layout:
@@ -221,21 +235,13 @@ plugins:
     enabled: true
     options:
       links:
-        GitHub: https://github.com/bortolettoportfolio
-        Instagram: https://www.instagram.com/bortoletto012
+        GitHub: https://github.com
+        Instagram: https://instagram.com
     layout:
       position: footer
       priority: 50
   - source: "@quartz-community/recent-notes"
     enabled: false
-  - source: "@quartz-community/spacer"
-    enabled: true
-    options: {}
-    order: 25
-    layout:
-      position: left
-      priority: 25
-      display: mobile-only
   - source: "@quartz-community/bases-page"
     enabled: true
     options:
@@ -266,7 +272,7 @@ plugins:
 layout:
   groups:
     toolbar:
-      priority: 35
+      priority: 30
       direction: row
       gap: 0.5rem
   byPageType:
