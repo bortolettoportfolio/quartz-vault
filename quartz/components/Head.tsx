@@ -64,6 +64,12 @@ export default (() => {
 
     return (
       <head>
+        {/* Tema bloccato su dark: imposta l'attributo prima del primo paint */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.setAttribute("saved-theme","dark");try{localStorage.setItem("theme","dark")}catch(e){}`,
+          }}
+        />
         <title>{title}</title>
         <meta charSet="utf-8" />
         {coreStylesheet && <link rel="preload" href={coreStylesheet} as="style" />}

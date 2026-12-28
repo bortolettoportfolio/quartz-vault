@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Quartz 5
+  pageTitle: buffo
   pageTitleSuffix: ""
   enableSPA: true
-  enablePopovers: true
+  enablePopovers: false
   analytics:
     provider: plausible
-  locale: en-US
+  locale: it-IT
   baseUrl: bortolettoportfolio.github.io/quartz-vault
   ignorePatterns:
     - private
@@ -16,30 +16,31 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
-      code: IBM Plex Mono
+      title: Fraunces
+      header: Fraunces
+      body: Inter
+      code: JetBrains Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#727272"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#587971"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#fbf7f0"
+        lightgray: "#e7ddcf"
+        gray: "#a3937f"
+        darkgray: "#3d342b"
+        dark: "#221b15"
+        secondary: "#9c4a2f"
+        tertiary: "#5f7355"
+        highlight: rgba(156, 74, 47, 0.10)
+        textHighlight: "#f6d77a88"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#7f7f7f"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#1c1714"
+        lightgray: "#3a312a"
+        gray: "#8a7d70"
+        darkgray: "#d9cfc2"
+        dark: "#f5eee4"
+        secondary: "#e08a63"
+        tertiary: "#9db38a"
+        highlight: rgba(224, 138, 99, 0.13)
+        textHighlight: "#d9b24f88"
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -106,7 +107,7 @@ plugins:
     enabled: false
     order: 92
   - source: "@quartz-themes/core"
-    enabled: true
+    enabled: false
     options:
       theme: default
       mode: both
@@ -153,15 +154,12 @@ plugins:
   - source: "@quartz-community/tag-page"
     enabled: true
   - source: "@quartz-community/explorer"
+    enabled: false
+  - source: "@quartz-community/graph"
     enabled: true
     layout:
       position: left
       priority: 50
-  - source: "@quartz-community/graph"
-    enabled: true
-    layout:
-      position: right
-      priority: 10
   - source: "@quartz-community/search"
     enabled: true
     layout:
@@ -171,15 +169,17 @@ plugins:
       groupOptions:
         grow: true
   - source: "@quartz-community/backlinks"
-    enabled: true
+    enabled: false
     layout:
       position: right
       priority: 50
+      condition: not-index   
   - source: "@quartz-community/article-title"
     enabled: true
     layout:
       position: beforeBody
       priority: 10
+      condition: not-index   # in home il titolo "buffo-francesco" resta solo nella scheda del browser
   - source: "@quartz-community/content-meta"
     enabled: true
     layout:
@@ -196,11 +196,7 @@ plugins:
       position: left
       priority: 10
   - source: "@quartz-community/darkmode"
-    enabled: true
-    layout:
-      position: left
-      priority: 30
-      group: toolbar
+    enabled: false
   - source: "@quartz-community/reader-mode"
     enabled: true
     layout:
@@ -225,8 +221,8 @@ plugins:
     enabled: true
     options:
       links:
-        GitHub: https://github.com/jackyzha0/quartz
-        Discord Community: https://discord.gg/cRFFHYye7t
+        GitHub: https://github.com/bortolettoportfolio
+        Instagram: https://www.instagram.com/bortoletto012
     layout:
       position: footer
       priority: 50
@@ -242,7 +238,8 @@ plugins:
       display: mobile-only
   - source: "@quartz-community/bases-page"
     enabled: true
-    options: {}
+    options:
+      markdownLinkResolution: shortest
     order: 50
   - source: "@quartz-community/note-properties"
     enabled: true
@@ -278,7 +275,9 @@ layout:
         beforeBody: []
         left: []
         right: []
-    content: {}
+    content:
+      exclude:
+        - content-meta
     folder:
       exclude:
         - reader-mode

@@ -1,3 +1,27 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// Tema bloccato su dark mode (lo script in quartz/components/Head.tsx imposta saved-theme="dark")
+:root {
+  color-scheme: dark;
+}
+
+// Rimuove sfondo e bordi dai link interni
+a.internal {
+  background-color: transparent;
+  padding: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+
+  &:hover,
+  &:focus,
+  &:active {
+    border: none;
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+

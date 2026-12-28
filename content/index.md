@@ -1,6 +1,10 @@
 ---
-title: Welcome to Quartz
+title: buffo-francesco
 ---
+# Index Seminum
 
-This is a blank Quartz installation.
-See the [documentation](https://quartz.jzhao.xyz) for how to get started.
+> [!info] [[Il progetto]]
+> Scopri gli obiettivi, la storia e come funziona l'archivio.
+
+> [!tip] [[Argomenti]]
+> Esplora le categorie :)
