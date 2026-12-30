@@ -1,5 +1,9 @@
 ---
 publish: true
+related:
+  - "[[Obiettivi]]"
+  - "[[Strumenti]]"
+  - "[[Chi sono]]"
 ---
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 70, "rankSpacing": 90}}}%%
