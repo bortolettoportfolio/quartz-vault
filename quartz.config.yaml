@@ -194,10 +194,11 @@ plugins:
 
   - source: "@quartz-community/backlinks"
     enabled: true
+    options:
+      hideWhenEmpty: false
     layout:
       position: right
       priority: 50
-      condition: not-index
   - source: "@quartz-community/article-title"
     enabled: true
     layout:

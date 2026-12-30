@@ -36,6 +36,43 @@ a.internal {
   }
 }
 
+// Spazio tra il titolo della pagina e il diagramma Mermaid
+.page-header + article .mermaid-diagram {
+  margin-top: 2rem;
+}
+
+// Centra orizzontalmente il diagramma Mermaid nella colonna
+.mermaid-diagram .mermaid > svg {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// Nasconde il pulsante che ingrandisce il diagramma Mermaid
+.mermaid-diagram .expand-button {
+  display: none !important;
+}
+
+// Titolo del sito piu grande
+.page-title {
+  font-size: 2.25rem;
+}
+
+// Toolbar (ricerca, modalità lettura, tema) sempre visibile anche in modalità lettura
+:root[reader-mode="on"] .sidebar.left {
+  opacity: 1;
+}
+
+// Su mobile la barra superiore resta fissa durante lo scorrimento
+@media all and (max-width: 800px) {
+  .page > #quartz-body .sidebar.left {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--light);
+  }
+}
+
 // --- Colori dei callout: proposta "Carta colorata" ---
 // Solo colori: tinte pastello desaturate, sfondo tinto al 10% (12% in dark),
 // bordo al 35%. Le regole scure hanno specificita maggiore e vincono sul tema chiaro.
