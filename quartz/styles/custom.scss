@@ -26,3 +26,124 @@ a.internal {
   }
 }
 
+// Riduce lo spazio vuoto in cima su desktop (default Quartz: 6rem)
+@media all and (min-width: 801px) {
+  .page > #quartz-body .sidebar {
+    padding-top: 3rem;
+  }
+  .page > #quartz-body .page-header {
+    margin-top: 3rem;
+  }
+}
+
+// --- Colori dei callout: proposta "Carta colorata" ---
+// Solo colori: tinte pastello desaturate, sfondo tinto al 10% (12% in dark),
+// bordo al 35%. Le regole scure hanno specificita maggiore e vincono sul tema chiaro.
+
+.callout[data-callout] {
+  --color: #526578;
+  --border: #52657859;
+  --bg: #5265781a;
+}
+.callout[data-callout="abstract"] {
+  --color: #4d6d77;
+  --border: #4d6d7759;
+  --bg: #4d6d771a;
+}
+.callout[data-callout="info"],
+.callout[data-callout="todo"] {
+  --color: #5c7188;
+  --border: #5c718859;
+  --bg: #5c71881a;
+}
+.callout[data-callout="tip"] {
+  --color: #5f7252;
+  --border: #5f725259;
+  --bg: #5f72521a;
+}
+.callout[data-callout="success"] {
+  --color: #4f7849;
+  --border: #4f784959;
+  --bg: #4f78491a;
+}
+.callout[data-callout="question"] {
+  --color: #96742f;
+  --border: #96742f59;
+  --bg: #96742f1a;
+}
+.callout[data-callout="warning"] {
+  --color: #914a26;
+  --border: #914a2659;
+  --bg: #914a261a;
+}
+.callout[data-callout="failure"],
+.callout[data-callout="danger"],
+.callout[data-callout="bug"] {
+  --color: #803430;
+  --border: #80343059;
+  --bg: #8034301a;
+}
+.callout[data-callout="example"] {
+  --color: #734d6e;
+  --border: #734d6e59;
+  --bg: #734d6e1a;
+}
+.callout[data-callout="quote"] {
+  --color: var(--secondary);
+  --border: #8f463059;
+  --bg: #8f46301a;
+}
+
+[saved-theme="dark"] .callout[data-callout] {
+  --color: #9ab0c2;
+  --border: #9ab0c259;
+  --bg: #9ab0c21f;
+}
+[saved-theme="dark"] .callout[data-callout="abstract"] {
+  --color: #8fb5bd;
+  --border: #8fb5bd59;
+  --bg: #8fb5bd1f;
+}
+[saved-theme="dark"] .callout[data-callout="info"],
+[saved-theme="dark"] .callout[data-callout="todo"] {
+  --color: #93b4c4;
+  --border: #93b4c459;
+  --bg: #93b4c41f;
+}
+[saved-theme="dark"] .callout[data-callout="tip"] {
+  --color: #a3b892;
+  --border: #a3b89259;
+  --bg: #a3b8921f;
+}
+[saved-theme="dark"] .callout[data-callout="success"] {
+  --color: #95c08e;
+  --border: #95c08e59;
+  --bg: #95c08e1f;
+}
+[saved-theme="dark"] .callout[data-callout="question"] {
+  --color: #d6b56b;
+  --border: #d6b56b59;
+  --bg: #d6b56b1f;
+}
+[saved-theme="dark"] .callout[data-callout="warning"] {
+  --color: #d99a70;
+  --border: #d99a7059;
+  --bg: #d99a701f;
+}
+[saved-theme="dark"] .callout[data-callout="failure"],
+[saved-theme="dark"] .callout[data-callout="danger"],
+[saved-theme="dark"] .callout[data-callout="bug"] {
+  --color: #d98b82;
+  --border: #d98b8259;
+  --bg: #d98b821f;
+}
+[saved-theme="dark"] .callout[data-callout="example"] {
+  --color: #c09bbb;
+  --border: #c09bbb59;
+  --bg: #c09bbb1f;
+}
+[saved-theme="dark"] .callout[data-callout="quote"] {
+  --color: var(--secondary);
+  --border: #d28f6e59;
+  --bg: #d28f6e1f;
+}

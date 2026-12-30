@@ -22,24 +22,24 @@ configuration:
       code: JetBrains Mono
     colors:
       lightMode:
-        light: "#f8f3ea"
-        lightgray: "#ebe2d4"
-        gray: "#a1917d"
-        darkgray: "#4a4138"
-        dark: "#2a241e"
-        secondary: "#9c4a2f"
-        tertiary: "#5f7355"
-        highlight: rgba(156, 74, 47, 0.10)
-        textHighlight: "#f6d77a88"
+        light: "#e9e3d8"
+        lightgray: "#dcd4c6"
+        gray: "#8c8477"
+        darkgray: "#49433b"
+        dark: "#292520"
+        secondary: "#8f4630"
+        tertiary: "#54694e"
+        highlight: rgba(143, 70, 48, 0.10)
+        textHighlight: "#ecd07a88"
       darkMode:
-        light: "#26221e"
-        lightgray: "#322d27"
-        gray: "#9a8d7e"
-        darkgray: "#d6cdc0"
-        dark: "#ece5da"
-        secondary: "#d98a66"
-        tertiary: "#9fb38d"
-        highlight: rgba(217, 138, 102, 0.14)
+        light: "#202327"
+        lightgray: "#2c3035"
+        gray: "#8b9199"
+        darkgray: "#c7cdd4"
+        dark: "#e6e9ed"
+        secondary: "#d28f6e"
+        tertiary: "#9db392"
+        highlight: rgba(210, 143, 110, 0.12)
         textHighlight: "#d9b24f88"
   links:
     markdownLinkResolution: shortest
@@ -182,6 +182,11 @@ plugins:
   # --- COLONNA DESTRA (Scivola ordinatamente in fondo su Mobile) ---
   - source: "@quartz-community/graph"
     enabled: true
+    options:
+      localGraph:
+        fontSize: 0.3
+      globalGraph:
+        fontSize: 0.3
     layout:
       position: right
       priority: 20
