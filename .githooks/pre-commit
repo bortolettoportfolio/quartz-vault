@@ -1,0 +1,33 @@
+#!/bin/sh
+# Controlli anti-regressione: evitano che un commit automatico (es. `npx quartz sync`)
+# riporti indietro le personalizzazioni già perse una volta.
+
+fail() {
+  echo "pre-commit: $1" >&2
+  echo "Se la modifica e' voluta, esegui il commit con --no-verify." >&2
+  exit 1
+}
+
+staged() {
+  git diff --cached --name-only | grep -qx "$1"
+}
+
+if staged "quartz.config.yaml"; then
+  if git show :quartz.config.yaml | grep -Eq '^[[:space:]]+(GitHub:[[:space:]]+https://github\.com/?[[:space:]]*$|Instagram:[[:space:]]+https://(www\.)?instagram\.com/?[[:space:]]*$)'; then
+    fail "quartz.config.yaml contiene di nuovo i link social generici (https://github.com / https://instagram.com)."
+  fi
+fi
+
+if staged "quartz/components/Head.tsx"; then
+  if git show :quartz/components/Head.tsx | grep -Eq 'saved-theme"?[[:space:]]*,[[:space:]]*"?dark'; then
+    fail "quartz/components/Head.tsx forza di nuovo il tema dark e disattiva il toggle chiaro/scuro."
+  fi
+fi
+
+if staged "quartz/styles/custom.scss"; then
+  if git show :quartz/styles/custom.scss | grep -Eq '(^|[[:space:];{])color-scheme:[[:space:]]*dark'; then
+    fail "quartz/styles/custom.scss blocca di nuovo color-scheme su dark."
+  fi
+fi
+
+exit 0

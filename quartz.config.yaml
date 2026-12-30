@@ -3,15 +3,15 @@ configuration:
   pageTitle: buffo
   pageTitleSuffix: ""
   enableSPA: true
-  enablePopovers: false
+  enablePopovers: true
   analytics:
     provider: plausible
   locale: it-IT
   baseUrl: bortolettoportfolio.github.io/quartz-vault
   ignorePatterns:
-    - private
-    - templates
     - .obsidian
+    - templates
+    - bozze
   theme:
     fontOrigin: googleFonts
     cdnCaching: true
@@ -22,24 +22,24 @@ configuration:
       code: JetBrains Mono
     colors:
       lightMode:
-        light: "#fbf7f0"
-        lightgray: "#e7ddcf"
-        gray: "#a3937f"
-        darkgray: "#3d342b"
-        dark: "#221b15"
+        light: "#f8f3ea"
+        lightgray: "#ebe2d4"
+        gray: "#a1917d"
+        darkgray: "#4a4138"
+        dark: "#2a241e"
         secondary: "#9c4a2f"
         tertiary: "#5f7355"
         highlight: rgba(156, 74, 47, 0.10)
         textHighlight: "#f6d77a88"
       darkMode:
-        light: "#1c1714"
-        lightgray: "#3a312a"
-        gray: "#8a7d70"
-        darkgray: "#d9cfc2"
-        dark: "#f5eee4"
-        secondary: "#e08a63"
-        tertiary: "#9db38a"
-        highlight: rgba(224, 138, 99, 0.13)
+        light: "#26221e"
+        lightgray: "#322d27"
+        gray: "#9a8d7e"
+        darkgray: "#d6cdc0"
+        dark: "#ece5da"
+        secondary: "#d98a66"
+        tertiary: "#9fb38d"
+        highlight: rgba(217, 138, 102, 0.14)
         textHighlight: "#d9b24f88"
   links:
     markdownLinkResolution: shortest
@@ -53,7 +53,6 @@ plugins:
       defaultDateType: modified
       priority:
         - frontmatter
-        - git
         - filesystem
     order: 10
   - source: "@quartz-community/syntax-highlighting"
@@ -61,7 +60,7 @@ plugins:
     options:
       theme:
         light: github-light
-        dark: github-dark
+        dark: github-dark-dimmed
     order: 60
   - source: "@quartz-community/obsidian-flavored-markdown"
     enabled: true
@@ -84,7 +83,7 @@ plugins:
     enabled: true
     order: 30
   - source: "@quartz-community/table-of-contents"
-    enabled: false # Disattivato così a destra hai solo Cerca e Grafo (metti true se lo rivuoi)
+    enabled: true
     order: 50
     layout:
       position: right
@@ -112,18 +111,13 @@ plugins:
       theme: default
       mode: both
   - source: "@quartz-community/explicit-publish"
-    enabled: false
+    enabled: true
   - source: "@quartz-community/unlisted-pages"
     enabled: true
     options: {}
     order: 45
   - source: "@quartz-community/encrypted-pages"
-    enabled: true
-    options:
-      iterations: 600000
-      passwordField: password
-      unlistWhenEncrypted: false
-      outputPath: static/encryptedContentIndex.json
+    enabled: false
   - source: "@quartz-community/stacked-pages"
     enabled: false
     layout:
@@ -146,7 +140,7 @@ plugins:
   - source: "@quartz-community/cname"
     enabled: true
   - source: "@quartz-community/canvas-page"
-    enabled: true
+    enabled: false
   - source: "@quartz-community/content-page"
     enabled: true
   - source: "@quartz-community/folder-page"
@@ -179,7 +173,7 @@ plugins:
       groupOptions:
         grow: true
   - source: "@quartz-community/reader-mode"
-    enabled: false
+    enabled: true
     layout:
       position: left
       priority: 35
@@ -191,10 +185,10 @@ plugins:
     layout:
       position: right
       priority: 20
-      display: all # Cambia in "desktop-only" se su telefono non vuoi vederlo nemmeno in fondo
+      display: desktop-only
 
   - source: "@quartz-community/backlinks"
-    enabled: false
+    enabled: true
     layout:
       position: right
       priority: 50
@@ -211,12 +205,16 @@ plugins:
       position: beforeBody
       priority: 20
   - source: "@quartz-community/tag-list"
-    enabled: false
+    enabled: true
     layout:
       position: beforeBody
       priority: 30
   - source: "@quartz-community/darkmode"
-    enabled: false
+    enabled: true
+    layout:
+      position: left
+      priority: 40
+      group: toolbar
   - source: "@quartz-community/breadcrumbs"
     enabled: true
     layout:
@@ -235,15 +233,15 @@ plugins:
     enabled: true
     options:
       links:
-        GitHub: https://github.com
-        Instagram: https://instagram.com
+        GitHub: https://github.com/bortolettoportfolio
+        Instagram: https://www.instagram.com/bortoletto012
     layout:
       position: footer
       priority: 50
   - source: "@quartz-community/recent-notes"
     enabled: false
   - source: "@quartz-community/bases-page"
-    enabled: true
+    enabled: false
     options:
       markdownLinkResolution: shortest
     order: 50
@@ -263,7 +261,7 @@ plugins:
       priority: 15
       display: all
   - source: "@quartz-community/obsidian-plugin-excalidraw"
-    enabled: true
+    enabled: false
     options:
       enableInteraction: true
       darkMode: auto

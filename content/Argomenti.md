@@ -1,4 +1,4 @@
 ---
-publish: "true"
+publish: true
 ---
 ciao

@@ -1,0 +1,28 @@
+#!/bin/sh
+# Blocca i push non fast-forward: `npx quartz sync` usa `git push -uf` e
+# sovrascriverebbe i commit presenti sul remoto che non sono nella storia locale.
+
+remote="$1"
+url="$2"
+status=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  # reference nuova o cancellata: niente controllo
+  case "$local_sha" in
+    *[!0]*) ;;
+    *) continue ;;
+  esac
+  case "$remote_sha" in
+    *[!0]*) ;;
+    *) continue ;;
+  esac
+
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "pre-push: bloccato push non fast-forward su $remote ($remote_ref)." >&2
+    echo "Il remoto ha commit che non sono nella tua storia locale (altro dispositivo, modifica da GitHub, ecc.)." >&2
+    echo "Fai prima: git pull --no-rebase origin v5, risolvi eventuali conflitti, poi git push origin v5 (senza --force)." >&2
+    status=1
+  fi
+done
+
+exit "$status"
